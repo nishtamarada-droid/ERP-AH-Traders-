@@ -1,0 +1,130 @@
+<div class="dashboard-header page-header">
+  <div class="header-title">
+    <h2 class="text-gradient">Dashboard</h2>
+  </div>
+  <div class="header-date">
+    <i class="far fa-calendar-alt"></i> {{ today | date:'EEEE, MMMM d, y' }}
+  </div>
+</div>
+
+<!-- Main Stats Section -->
+<div class="stats-container">
+  <!-- Stat Card 1 -->
+  <div class="premium-stat-card glass-panel accent-green">
+    <div class="stat-icon-wrapper">
+      <img src="assets/images/truck_icon.png" alt="Truck" class="stat-3d-icon">
+    </div>
+    <div class="stat-content">
+      <span class="stat-label">Suppliers</span>
+      <h3 class="stat-value">{{ data?.totalSuppliers || 0 }}</h3>
+      <button routerLink="/suppliers/add" class="stat-action-btn">Add Supplier <i class="fas fa-plus-circle"></i></button>
+    </div>
+  </div>
+
+  <!-- Stat Card 2 -->
+  <div class="premium-stat-card glass-panel accent-blue">
+    <div class="stat-icon-wrapper">
+      <img src="assets/images/buyers_icon.png" alt="Buyers" class="stat-3d-icon">
+    </div>
+    <div class="stat-content">
+      <span class="stat-label">Buyers</span>
+      <h3 class="stat-value">{{ data?.totalBuyers || 0 }}</h3>
+      <button routerLink="/buyers/add" class="stat-action-btn">Add Buyer <i class="fas fa-plus-circle"></i></button>
+    </div>
+  </div>
+
+  <!-- Stat Card 3 -->
+  <div class="premium-stat-card glass-panel accent-gold">
+    <div class="stat-icon-wrapper">
+      <img src="assets/images/supply_amount_icon.png" alt="Supply" class="stat-3d-icon">
+    </div>
+    <div class="stat-content">
+      <span class="stat-label">Supply Amount</span>
+      <h3 class="stat-value">Rs {{ (data?.totalSupplyAmount || 0) | number:'1.0-0' }}</h3>
+      <button routerLink="/supply-entry" class="stat-action-btn glow">Log New Supply <i class="fas fa-boxes-stacked"></i></button>
+    </div>
+  </div>
+
+  <!-- Stat Card 4 -->
+  <div class="premium-stat-card glass-panel accent-cyan">
+    <div class="stat-icon-wrapper">
+      <img src="assets/images/sales_amount_icon.png" alt="Sales" class="stat-3d-icon">
+    </div>
+    <div class="stat-content">
+      <span class="stat-label">Sales Amount</span>
+      <h3 class="stat-value">Rs {{ (data?.totalSalesAmount || 0) | number:'1.0-0' }}</h3>
+      <button routerLink="/sales-entry" class="stat-action-btn glow-cyan">Record New Sale <i class="fas fa-cash-register"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Tables Section -->
+<div class="dashboard-tables-grid">
+  <div class="dashboard-card glass-panel">
+    <div class="card-header">
+      <h3><i class="fas fa-truck-loading"></i> Recent Supply Transactions</h3>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive" *ngIf="data?.recentSupplierTransactions?.length; else noSupplyTx">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Supplier</th>
+              <th>Product</th>
+              <th>Weight</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of data!.recentSupplierTransactions">
+              <td><strong>{{ t.partyName }}</strong></td>
+              <td><span class="badge badge-success">{{ t.productName }}</span></td>
+              <td>{{ t.weightMaun }} Maun</td>
+              <td class="amount-cell">Rs {{ t.totalAmount | number:'1.0-0' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noSupplyTx>
+        <div class="empty-state">
+           <div class="empty-icon"><i class="fas fa-ghost"></i></div>
+           <p>Awaiting Data Entry</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="dashboard-card glass-panel">
+    <div class="card-header">
+      <h3><i class="fas fa-hand-holding-dollar"></i> Recent Sales Transactions</h3>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive" *ngIf="data?.recentBuyerTransactions?.length; else noSalesTx">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Buyer</th>
+              <th>Product</th>
+              <th>Weight</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of data!.recentBuyerTransactions">
+              <td><strong>{{ t.partyName }}</strong></td>
+              <td><span class="badge badge-warning">{{ t.productName }}</span></td>
+              <td>{{ t.weightMaun }} Maun</td>
+              <td class="amount-cell">Rs {{ t.totalAmount | number:'1.0-0' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noSalesTx>
+        <div class="empty-state">
+           <div class="empty-icon"><i class="fas fa-ghost"></i></div>
+           <p>Awaiting Data Entry</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

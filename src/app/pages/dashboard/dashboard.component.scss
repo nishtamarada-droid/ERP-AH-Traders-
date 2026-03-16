@@ -1,0 +1,225 @@
+.dashboard-header {
+  margin-bottom: 48px;
+  
+  .header-title {
+    h2 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    .subtitle {
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+  }
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.premium-stat-card {
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: default;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle at top right, rgba(255,255,255,0.05), transparent 70%);
+    border-radius: 0 24px 0 100%;
+  }
+
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    
+    .stat-3d-icon {
+      transform: scale(1.1) rotate(5deg);
+      filter: drop-shadow(0 0 20px var(--glow-color));
+    }
+  }
+
+  &.accent-green { --glow-color: var(--accent-primary); }
+  &.accent-blue { --glow-color: var(--accent-secondary); }
+  &.accent-gold { --glow-color: #f59e0b; }
+  &.accent-cyan { --glow-color: #06b6d4; }
+
+  .stat-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    
+    .stat-3d-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: all 0.5s ease;
+      z-index: 2;
+    }
+  }
+
+  .stat-content {
+    flex: 1;
+
+    .stat-label {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0 0 16px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .stat-action-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #fff;
+        color: #000;
+      }
+
+      &.glow:hover {
+        background: var(--accent-primary);
+        color: #fff;
+        box-shadow: 0 0 15px var(--accent-glow);
+      }
+      
+      &.glow-cyan:hover {
+        background: #06b6d4;
+        color: #fff;
+        box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+      }
+    }
+  }
+}
+
+.mini-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.mini-card {
+  padding: 20px 24px;
+  
+  .mini-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  
+  .mini-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    
+    &.danger { color: #ef4444; }
+    &.success { color: var(--accent-primary); }
+  }
+}
+
+.dashboard-tables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 32px;
+}
+
+.dashboard-card {
+  display: flex;
+  flex-direction: column;
+  
+  .card-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--glass-border);
+    
+    h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      
+      i {
+        color: var(--accent-primary);
+      }
+    }
+  }
+  
+  .card-body {
+    padding: 16px;
+    flex: 1;
+  }
+}
+
+.amount-cell {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: #fff;
+}
+
+.empty-state {
+  padding: 60px 0;
+  text-align: center;
+  
+  .empty-icon {
+    font-size: 3rem;
+    color: var(--text-muted);
+    opacity: 0.2;
+    margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  p {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}

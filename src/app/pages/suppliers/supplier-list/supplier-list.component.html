@@ -1,0 +1,53 @@
+<div class="page-header">
+      <h2><i class="fas fa-truck"></i> Suppliers Management</h2>
+      <a routerLink="/suppliers/add" class="btn btn-primary"><i class="fas fa-plus"></i> Add Supplier</a>
+    </div>
+
+    <div *ngIf="message" class="alert alert-success">
+      <i class="fas fa-check-circle"></i> {{ message }}
+    </div>
+
+    <div class="card">
+      <table class="data-table" *ngIf="suppliers.length; else noData">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Vehicle</th>
+            <th>Product</th>
+            <th>Rate/Maun</th>
+            <th>Advance</th>
+            <th>Pending</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of suppliers">
+            <td>{{ s.id }}</td>
+            <td><strong>{{ s.name }}</strong></td>
+            <td>{{ s.phone || '—' }}</td>
+            <td><span class="badge badge-success">{{ s.vehicleType }}</span></td>
+            <td>{{ s.productName }}</td>
+            <td class="amount">Rs {{ s.pricePerMaun | number:'1.0-0' }}</td>
+            <td class="amount">Rs {{ s.advancePayment | number:'1.0-0' }}</td>
+            <td>
+              <span [class]="s.pendingBalance > 0 ? 'amount amount-negative' : 'amount amount-positive'">
+                Rs {{ s.pendingBalance | number:'1.0-0' }}
+              </span>
+            </td>
+            <td>
+              <a [routerLink]="['/suppliers/edit', s.id]" class="btn btn-sm btn-outline"><i class="fas fa-pen"></i> Edit</a>
+              <button class="btn btn-sm btn-danger" (click)="deleteSupplier(s.id)" style="margin-left:6px"><i class="fas fa-trash"></i> Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noData>
+        <div style="text-align:center; padding: 60px 20px; color:var(--text-muted)">
+          <i class="fas fa-truck-slash fa-4x" style="opacity:0.2; margin-bottom:16px"></i>
+          <p style="font-size:1.1rem; margin-bottom:16px">No suppliers have been added yet.</p>
+          <a routerLink="/suppliers/add" class="btn btn-primary"><i class="fas fa-plus"></i> Add your first supplier</a>
+        </div>
+      </ng-template>
+    </div>

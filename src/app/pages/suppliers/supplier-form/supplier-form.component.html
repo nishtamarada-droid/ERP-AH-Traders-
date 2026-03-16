@@ -1,0 +1,56 @@
+<div class="page-header">
+      <h2><i class="fas" [ngClass]="isEdit ? 'fa-pen-to-square' : 'fa-plus-circle'"></i> {{ isEdit ? 'Edit Supplier' : 'Add New Supplier' }}</h2>
+      <a routerLink="/suppliers" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to List</a>
+    </div>
+
+    <div class="card" style="max-width:650px">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Supplier Name *</label>
+          <input formControlName="name" class="form-control" placeholder="Enter supplier name">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input formControlName="phone" class="form-control" placeholder="Phone number">
+          </div>
+          <div class="form-group">
+            <label>Vehicle Type *</label>
+            <select formControlName="vehicleType" class="form-control">
+              <option value="">Select vehicle type</option>
+              <option value="Loader Rikshaw">Loader Rikshaw</option>
+              <option value="Pickup">Pickup</option>
+              <option value="Mazda Truck">Mazda Truck</option>
+              <option value="Full Truck">Full Truck</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Type *</label>
+            <select formControlName="defaultProductId" class="form-control">
+              <option [ngValue]="0">Select product</option>
+              <option *ngFor="let p of products" [ngValue]="p.id">{{ p.name }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price Per Maun (Rs) *</label>
+            <input type="number" formControlName="pricePerMaun" class="form-control" placeholder="e.g. 560">
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="!isEdit">
+          <label>Advance Payment (Rs)</label>
+          <input type="number" formControlName="advancePayment" class="form-control" placeholder="0">
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:32px; border-top: 1px solid var(--border-color); padding-top: 24px;">
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+            <i class="fas fa-save"></i> {{ isEdit ? 'Update Supplier' : 'Save Supplier' }}
+          </button>
+          <a routerLink="/suppliers" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>

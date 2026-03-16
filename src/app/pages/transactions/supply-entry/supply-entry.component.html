@@ -1,0 +1,111 @@
+<div class="page-header">
+      <h2><i class="fas fa-arrow-down-to-bracket text-primary"></i> Supply Entry</h2>
+    </div>
+
+    <div *ngIf="successMsg" class="alert alert-success">
+      <i class="fas fa-check-circle"></i> {{ successMsg }}
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1.5fr; gap:24px; align-items: start;">
+      <!-- Form -->
+      <div class="card">
+        <h3 style="margin-bottom:20px; font-size:1.1rem;">Record New Supply</h3>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label>Select Supplier *</label>
+            <select formControlName="supplierId" class="form-control" (change)="onSupplierChange()">
+              <option [ngValue]="0">Choose supplier</option>
+              <option *ngFor="let s of suppliers" [ngValue]="s.id">
+                {{ s.name }} — {{ s.vehicleType }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Auto-filled supplier info -->
+          <div *ngIf="selectedSupplier" style="background:#f8f9fa; padding:14px; border-radius:10px; margin-bottom:16px; font-size:0.85rem;">
+            <div><strong>Rate:</strong> Rs {{ selectedSupplier.pricePerMaun }}/Maun</div>
+            <div><strong>Vehicle:</strong> {{ selectedSupplier.vehicleType }}</div>
+            <div><strong>Pending Balance:</strong> Rs {{ selectedSupplier.pendingBalance | number:'1.0-0' }}</div>
+          </div>
+
+          <div class="form-group">
+            <label>Product Type *</label>
+            <select formControlName="productId" class="form-control">
+              <option [ngValue]="0">Select product</option>
+              <option *ngFor="let p of products" [ngValue]="p.id">{{ p.name }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Weight (Maun) *</label>
+            <input type="number" formControlName="weightMaun" class="form-control"
+                   placeholder="e.g. 5" (input)="calculatePreview()">
+          </div>
+
+          <div *ngIf="previewKg > 0" style="background: linear-gradient(135deg, var(--sidebar-bg), #1f2937); color:#fff; padding:20px; border-radius:16px; margin-bottom:24px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px">
+              <span style="opacity:0.7; font-size:0.9rem"><i class="fas fa-weight-scale"></i> Weight in KG</span>
+              <strong>{{ previewKg }} KG</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px">
+              <span style="opacity:0.7; font-size:0.9rem"><i class="fas fa-tag"></i> Rate</span>
+              <strong>Rs {{ selectedSupplier?.pricePerMaun }}/Maun</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; border-top: 1px solid rgba(255,255,255,0.1); padding-top:16px; font-size:1.3rem; margin-top:8px">
+              <span style="font-family:'Outfit',sans-serif">Total Amount</span>
+              <strong style="color:var(--primary)">Rs {{ previewTotal | number:'1.0-0' }}</strong>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" formControlName="transactionDate" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label>Notes</label>
+            <input formControlName="notes" class="form-control" placeholder="Optional notes">
+          </div>
+
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid"
+                  style="width:100%; justify-content:center; padding:16px; font-size:1.1rem">
+            <i class="fas fa-check"></i> Record Supply
+          </button>
+        </form>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="card">
+        <h3 style="margin-bottom:20px; font-size:1.2rem; display:flex; align-items:center; gap:8px"><i class="fas fa-history" style="color:var(--primary)"></i> Recent Transactions</h3>
+        <table class="data-table" *ngIf="transactions.length; else noTx">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Supplier</th>
+              <th>Product</th>
+              <th>Maun</th>
+              <th>KG</th>
+              <th>Rate</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of transactions">
+              <td>{{ t.transactionDate | date:'shortDate' }}</td>
+              <td><strong>{{ t.partyName }}</strong></td>
+              <td><span class="badge badge-success">{{ t.productName }}</span></td>
+              <td>{{ t.weightMaun }}</td>
+              <td>{{ t.weightKg }}</td>
+              <td>Rs {{ t.pricePerMaun }}</td>
+              <td class="amount">Rs {{ t.totalAmount | number:'1.0-0' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <ng-template #noTx>
+          <div style="text-align:center; padding: 60px 20px; color:var(--text-muted)">
+            <i class="fas fa-receipt fa-4x" style="opacity:0.2; margin-bottom:16px"></i>
+            <p style="font-size:1.1rem">No transactions recorded yet.</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>

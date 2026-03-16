@@ -1,0 +1,13 @@
+.user-avatar-small {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.user-layout {
+  display: grid;
+  gap: 24px;
+}
+
+.mt-4 { margin-top: 1.5rem; }
+
+.btn-block { width: 100%; justify-content: center; }
